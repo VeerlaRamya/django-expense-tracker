@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if object %}Edit expense{% else %}Add expense{% endif %}</h1>
+<form class="form" method="post">
+  {% csrf_token %}
+  {% for field in form %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {{ field.errors }}
+  {% endfor %}
+  <p style="margin-top:1.25rem"><button type="submit">Save expense</button> <a class="btn plain" href="{% url 'expense_list' %}">Cancel</a></p>
+</form>
+{% endblock %}

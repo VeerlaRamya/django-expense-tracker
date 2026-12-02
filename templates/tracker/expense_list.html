@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your expenses</h1>
+<div class="total">&#8377; {{ total }}</div>
+{% if by_category %}
+<div class="summary">
+  {% for name, amt in by_category %}<span>{{ name }}: &#8377; {{ amt }}</span>{% endfor %}
+</div>
+{% endif %}
+<div class="row">
+  <form method="get">
+    <select name="category" onchange="this.form.submit()" aria-label="Filter by category">
+      <option value="">All categories</option>
+      {% for value, label in categories %}
+        <option value="{{ value }}" {% if value == selected %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </form>
+  <a class="btn" href="{% url 'expense_add' %}">Add expense</a>
+</div>
+{% if expenses %}
+<div class="scroll">
+<table>
+  <thead><tr><th>Date</th><th>Title</th><th>Category</th><th class="num">Amount</th><th></th></tr></thead>
+  <tbody>
+  {% for e in expenses %}
+    <tr>
+      <td>{{ e.date|date:"d M Y" }}</td>
+      <td>{{ e.title }}{% if e.note %}<br><small>{{ e.note }}</small>{% endif %}</td>
+      <td>{{ e.get_category_display }}</td>
+      <td class="num">{{ e.amount }}</td>
+      <td><a href="{% url 'expense_edit' e.pk %}">Edit</a> &nbsp; <a href="{% url 'expense_delete' e.pk %}">Delete</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">No expenses yet. Add your first one to start tracking.</p>
+{% endif %}
+{% endblock %}

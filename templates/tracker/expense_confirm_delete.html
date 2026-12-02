@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Delete expense?</h1>
+<p>{{ object.title }} &mdash; &#8377; {{ object.amount }} on {{ object.date|date:"d M Y" }}</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="danger" type="submit">Delete expense</button>
+  <a class="btn plain" href="{% url 'expense_list' %}">Keep it</a>
+</form>
+{% endblock %}
